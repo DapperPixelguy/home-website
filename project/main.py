@@ -1,6 +1,6 @@
-import json
+import json, yaml
 
-from flask import render_template, Blueprint, jsonify, request, Response
+from flask import render_template, Blueprint, jsonify, request, Response, current_app
 from datetime import datetime
 from dotenv import load_dotenv
 import os
@@ -14,7 +14,14 @@ main = Blueprint('main', __name__)
 
 @main.route('/')
 def index():
-    return render_template('index.html')
+
+    path = os.path.join(current_app.static_folder, 'languages.yaml')
+
+    with open(path, 'r') as f:
+        data = yaml.safe_load(f)
+        languages = data['languages']
+
+    return render_template('index.html', languages=languages)
 
 @main.route('/ping')
 def keepalive():
