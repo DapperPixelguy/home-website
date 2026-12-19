@@ -63,18 +63,22 @@ if (localStorage.getItem('theme') === 'dark') {
     document.body.classList.add('dark');
     rotation += 180
     document.getElementById('theme-icons').style.transform = `rotate(${rotation}deg)`
-
+} else {
+    document.body.classList.remove('dark')
 }
 
 window.addEventListener('scroll', ()=> {
     const landing = document.getElementById('landing')
+    const content = document.getElementById("content")
 
     landing.style.opacity = `${1 - (window.scrollY / landing.offsetHeight)}`
-    if (parseFloat(landing.style.opacity) <= 0.1) {
+    if (parseFloat(landing.style.opacity) <= 0) {
         landing.classList.add('hidden')
+        content.classList.add("visible")
     }
     else {
         landing.classList.remove('hidden')
+        content.classList.remove("visible")
     }
 
 })
@@ -142,4 +146,4 @@ const observer = new IntersectionObserver((entries) => {
     })
 }, { rootMargin: '0px 0px -10% 0px'})
 
-document.querySelectorAll('.fade-in').forEach(elem => observer.observe(elem))
+document.querySelectorAll('.fade-in, .typewriter').forEach(elem => observer.observe(elem))
