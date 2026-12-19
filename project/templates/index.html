@@ -127,28 +127,7 @@
         </div>
 </div>
 
-<div id="content">
-    <div id="scroll-block"></div>
-    <div id="about-me">
-        <h2 class="fade-in">Hello!</h2>
-        <div class="fade-in typewriter">
-            <p class="typewriter-content">Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            Aliquam augue massa, malesuada nec hendrerit in, tincidunt vitae tortor.
-            Aliquam metus dui, finibus vitae est eu, lacinia mattis risus.
-            Cras at sapien aliquet, malesuada lacus vel, pellentesque libero.
-                Vestibulum vel dolor non lorem vehicula bibendum.</p>
-            </div>
-    </div>
-    <div id="languages">
-        <h2 class="fade-in">My Languages</h2>
-        {% for language in languages %}
-            <div class="language">
-            <p>{{ language.name }}</p>
-            <img src="{{ url_for('static', filename=language.image) }}">
-            </div>
-        {% endfor %}
-    </div>
-</div>
+
 
 
 <script src="{{ url_for('static', filename='index.js') }}"></script>
