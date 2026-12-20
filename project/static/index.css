@@ -13,7 +13,7 @@ body, html, * {
     --border: #999999;
 
     --shadow: rgba(0, 0, 0, 0.25);
-    --scanline: rgba(0, 0, 0, 0.02);
+    --scanline: rgba(0, 0, 0, 0.03);
 
 }
 
@@ -27,7 +27,7 @@ body, html, * {
     --border: #555555;
 
     --shadow: rgba(255, 255, 255, 0.25);
-    --scanline: rgba(255, 255, 255, 0.02);
+    --scanline: rgba(255, 255, 255, 0.03);
 }
 
 body {
@@ -39,7 +39,7 @@ body {
 }
 
 @keyframes crt-scroll {
-    to { transform: translateY(6px); }
+    to { transform: translateY(7px); }
 }
 
 @keyframes flicker {
@@ -47,26 +47,14 @@ body {
   100% { opacity: 1; }
 }
 
-#landing-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient( to bottom, #00000040, #00000040 50%, #11111140 50%, #11111140);
-    height: 100dvh;
-    width: 100dvw;
-    background-size: 100% 8px;
-    animation: crt-scroll 30s infinite linear;
-    z-index: 4;
-    pointer-events: none;
-}
 
 #landing-overlay {
     position: absolute;
     inset: -6px 0 0 0;
-    /*inset: 0;*/
     z-index: 4;
     pointer-events: none;
     background: linear-gradient(to bottom, transparent 50%, var(--scanline) 50%);
-    background-size: 100% 6px;
+    background-size: 100% 7px;
     will-change: transform;
     animation: crt-scroll 0.3s linear infinite, flicker 0.15s infinite;
 }
