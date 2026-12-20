@@ -59,12 +59,12 @@ lines.forEach(line =>  {
 window.addEventListener('resize', () => lines.forEach(setDiag))
 
 // Load saved theme
-if (localStorage.getItem('theme') === 'dark') {
-    document.body.classList.add('dark');
+if (localStorage.getItem('theme') === 'light') {
+    document.body.classList.remove('dark');
+} else {
+    document.body.classList.add('dark')
     rotation += 180
     document.getElementById('theme-icons').style.transform = `rotate(${rotation}deg)`
-} else {
-    document.body.classList.remove('dark')
 }
 
 window.addEventListener('scroll', ()=> {
