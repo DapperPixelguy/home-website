@@ -298,6 +298,7 @@ body {
     box-shadow: 0 0 10px var(--shadow);
     overflow: hidden;
     z-index: 4;
+    background: var(--bg)
 }
 
 #theme-icons {
