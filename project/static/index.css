@@ -347,22 +347,32 @@ body {
 #content {
     position: relative;
     background: var(--bg);
-    height: 300rem;
+    /*height: 300rem;*/
+    padding-bottom: 30rem;
     top: 100vh;
     display: flex;
     flex-direction: column;
+    opacity: 0;
+    transition: opacity 0s ease;
+
+    &.visible {
+        transition: opacity 1s ease;
+        opacity: 1;
+    }
+
 }
 
 #scroll-block {
     position: relative;
-    height: 100vh;
+    transform-origin: bottom;
+    height: 50vh;
     background: #00000000;
 }
 
 .fade-in {
     opacity: 0;
     /*transform: translateY(30px);*/
-    transition: all 1s;
+    transition: transform 1s, opacity 1s;
     transform: scale(1.2);
 
     &.visible {
@@ -399,6 +409,98 @@ body {
         }
 
     }
+
+.viewfinder {
+  position: relative;
+  display: inline-block;
+  padding: 0px 30px;
+}
+
+.viewfinder::before,
+.viewfinder::after {
+  --size: 50px;
+  --width: 3px;
+  content: '';
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  transition: width .25s ease, height .25s ease;
+}
+
+.viewfinder::before {
+  bottom: 0;
+  right: 0;
+  border-bottom: 3px solid #7F77DD;
+  border-right: 3px solid #7F77DD;
+}
+
+.viewfinder::after {
+  top: 0;
+  left: 0;
+  border-top: 3px solid #7F77DD;
+  border-left: 3px solid #7F77DD;
+}
+
+.viewfinder:hover::before,
+.viewfinder:hover::after {
+  /*width: caLc(100% - var(--width));*/
+  /*height: caLc(100% - var(--width));*/
+
+    width: caLc(var(--size) * 2);
+    height: caLc(var(--size) * 2);
+}
+
+
+#projects-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 5rem;
+    gap: 10rem;
+
+    h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 5rem;
+        font-weight: 500;
+        color: var(--text-main);
+    }
+}
+
+#projects {
+    display: flex;
+    flex-direction: row;
+    gap: 5rem;
+}
+
+.project {
+    width: 15rem;
+    height: 20rem;
+    background: var(--bg);
+    border-radius: 10px;
+    filter: drop-shadow(0 0 5px var(--text-muted));
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: column;
+    gap: 2rem;
+
+    img {
+        height: 50%;
+        /*width: 100%;*/
+        max-width: 100%;
+        margin: 13px;
+    }
+
+    p {
+        text-align: center;
+        padding: 0 10px;
+        font-family: "Inter", sans-serif;
+        font-weight: 500;
+        color: var(--text-main);
+    }
+}
+
 
 #about-me {
     display: flex;
